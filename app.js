@@ -124,7 +124,7 @@
   colors.forEach(button => button.addEventListener('click', () => setColor(button.dataset.color, button)));
   customColor.addEventListener('input', () => setColor(customColor.value, null));
   canvas.addEventListener('pointerdown', event => {
-    if (!state.image) { file.click(); return; }
+    if (!state.image) return;
     if (pinch || (event.pointerType === 'touch' && !event.isPrimary)) return;
     event.preventDefault(); state.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, rawX: state.x, rawY: state.y };
     canvas.setPointerCapture(event.pointerId);
