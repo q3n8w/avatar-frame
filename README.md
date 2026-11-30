@@ -23,6 +23,3 @@ python3 -m http.server 8000
 
 然后访问 `http://localhost:8000`。
 
-## 作者
-
-微博：[@石头断情绝爱版](https://weibo.com/u/5638578896)
