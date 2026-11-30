@@ -12,6 +12,11 @@
   const empty = document.querySelector('#empty');
   const replaceImage = document.querySelector('#replace-image');
   const download = document.querySelector('#download');
+  const usageCount = document.querySelector('#usage-count');
+  const usageNumber = document.querySelector('#usage-number');
+  const counterUrl = 'https://counterapi.com/api/q3n8w-avatar-frame/download/unique-users';
+  const countedKey = 'avatar-frame-download-counted-v1';
+  let counting = false;
   const error = document.querySelector('#error');
   const customColor = document.querySelector('#custom-color');
   const colors = [...document.querySelectorAll('.color')];
@@ -150,12 +155,39 @@
     }
   }
   canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
+  async function readUsageCount() {
+    try {
+      const response = await fetch(`${counterUrl}?readOnly=true`, { cache: 'no-store', credentials: 'omit' });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!Number.isSafeInteger(data.value) || data.value < 0) return;
+      usageNumber.textContent = data.value.toLocaleString('zh-CN');
+      usageCount.hidden = false;
+    } catch (_) { /* The editor remains usable if the counter is unavailable. */ }
+  }
+  async function countDownload() {
+    if (counting) return;
+    try { if (localStorage.getItem(countedKey)) return; } catch (_) { return; }
+    counting = true;
+    try {
+      const response = await fetch(counterUrl, { cache: 'no-store', credentials: 'omit' });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!Number.isSafeInteger(data.value) || data.value < 0) return;
+      localStorage.setItem(countedKey, '1');
+      usageNumber.textContent = data.value.toLocaleString('zh-CN');
+      usageCount.hidden = false;
+    } catch (_) { /* Retry on a later download if the counter is unavailable. */ }
+    finally { counting = false; }
+  }
+  readUsageCount();
   download.addEventListener('click', () => {
     if (!state.image) return;
     canvas.toBlob(blob => {
       if (!blob) { error.textContent = '图片生成失败，请换一张图片重试。'; return; }
       const url = URL.createObjectURL(blob); const link = document.createElement('a');
       link.href = url; link.download = '我的头像.png'; document.body.appendChild(link); link.click(); link.remove();
+      countDownload();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     }, 'image/png');
   });
