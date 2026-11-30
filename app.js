@@ -14,8 +14,10 @@
   const download = document.querySelector('#download');
   const usageCount = document.querySelector('#usage-count');
   const usageNumber = document.querySelector('#usage-number');
-  const counterUrl = 'https://counterapi.com/api/q3n8w-avatar-frame/download/unique-users';
-  const countedKey = 'avatar-frame-download-counted-v1';
+  const counterUrl = 'https://abacus.jasoncameron.dev';
+  const counterPath = 'q3n8w-avatar-frame/unique-downloaders';
+  const countedKey = 'avatar-frame-download-counted-v2';
+  const previousCountedKey = 'avatar-frame-download-counted-v1';
   let counting = false;
   const error = document.querySelector('#error');
   const customColor = document.querySelector('#custom-color');
@@ -157,7 +159,9 @@
   canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
   async function readUsageCount() {
     try {
-      const response = await fetch(`${counterUrl}?readOnly=true`, { cache: 'no-store', credentials: 'omit' });
+      const response = await fetch(`${counterUrl}/get/${counterPath}`, { cache: 'no-store', credentials: 'omit' });
+      if (counting) return;
+      if (response.status === 404) { usageNumber.textContent = '0'; usageCount.hidden = false; return; }
       if (!response.ok) return;
       const data = await response.json();
       if (!Number.isSafeInteger(data.value) || data.value < 0) return;
@@ -170,7 +174,7 @@
     try { if (localStorage.getItem(countedKey)) return; } catch (_) { return; }
     counting = true;
     try {
-      const response = await fetch(counterUrl, { cache: 'no-store', credentials: 'omit' });
+      const response = await fetch(`${counterUrl}/hit/${counterPath}`, { cache: 'no-store', credentials: 'omit' });
       if (!response.ok) return;
       const data = await response.json();
       if (!Number.isSafeInteger(data.value) || data.value < 0) return;
@@ -180,7 +184,11 @@
     } catch (_) { /* Retry on a later download if the counter is unavailable. */ }
     finally { counting = false; }
   }
-  readUsageCount();
+  async function initializeUsageCount() {
+    await readUsageCount();
+    try { if (localStorage.getItem(previousCountedKey) && !localStorage.getItem(countedKey)) await countDownload(); } catch (_) {}
+  }
+  initializeUsageCount();
   download.addEventListener('click', () => {
     if (!state.image) return;
     canvas.toBlob(blob => {
