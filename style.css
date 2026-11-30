@@ -43,3 +43,5 @@
 .caption-hint svg{animation:caption-arrow-bob 1.6s cubic-bezier(.45,0,.55,1) infinite}@media(prefers-reduced-motion:reduce){.caption-hint svg{animation:none}}
 .caption-hint span{top:calc(105% + 18px)}.caption-hint svg{animation-duration:1.3s}
 .empty{padding-bottom:8%}
+
+.intro p.usage-count{display:block;font-size:12px;color:#858580;margin:0 0 16px}.intro p.usage-count[hidden]{display:none}.usage-count strong{font-weight:650;color:#333}
