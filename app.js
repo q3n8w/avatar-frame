@@ -10,6 +10,7 @@
   let pinch = null;
   const canvasCaption = document.querySelector('#canvas-caption');
   const empty = document.querySelector('#empty');
+  const replaceImage = document.querySelector('#replace-image');
   const download = document.querySelector('#download');
   const error = document.querySelector('#error');
   const customColor = document.querySelector('#custom-color');
@@ -61,7 +62,7 @@
     image.onload = () => {
       URL.revokeObjectURL(url);
       if (id !== requestId) return;
-      state.image = image; empty.classList.add('hidden');
+      state.image = image; empty.classList.add('hidden'); replaceImage.hidden = false;
       download.disabled = false;
       resetView();
     };
