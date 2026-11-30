@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f2f0"><meta name="description" content="上传照片，制作专属头像框。">
+<title>头像框制作所</title><link rel="stylesheet" href="./style.css"><script src="./app.js" defer></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="topbar"><a class="brand" href="./" aria-label="头像框制作所首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>头像框制作所</span></a><span class="nav-label">头像编辑器 <span>/</span> AVATAR MAKER</span><a class="header-link" href="#editor">开始制作 <span>↗</span></a></header>
+<main id="editor">
+<section class="intro"><div class="intro-copy"><div class="eyebrow">A LITTLE FRAME, A LITTLE YOU</div><h1>换个头像，<br>换个心情。</h1><p>上传一张照片，写下你的状态。<br>简单几步，做一个属于你的头像。</p><a class="intro-link" href="#preview">开始制作 <span>↘</span></a></div></section>
+<section class="workspace" aria-label="头像制作工具">
+<div class="workspace-heading"><div><span class="section-kicker">THE EDITOR</span><h2>制作你的头像</h2></div><p>选择图片，然后慢慢调整到喜欢的样子。</p></div>
+<div class="work-grid">
+<div class="preview-panel" id="preview"><div class="preview-top"><span>头像预览</span><label class="preview-upload" for="file">选择 / 更换图片</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></div><div class="preview-stage"><div class="canvas-wrap" id="drop-zone"><canvas id="canvas" width="1536" height="1536" aria-label="头像合成预览"></canvas><input id="canvas-caption" class="canvas-caption" type="text" value="卖萌中" maxlength="8" aria-label="直接编辑头像框文字" autocomplete="off"><div id="empty" class="empty"><div class="empty-symbol" aria-hidden="true">+</div><strong>将图片拖到这里</strong><span>或点击头像框选择图片</span></div><div class="alignment-guide guide-vertical" aria-hidden="true"></div><div class="alignment-guide guide-horizontal" aria-hidden="true"></div><div class="drop-overlay" aria-hidden="true">松开即可上传图片</div></div></div><div class="preview-bottom"><span>图片仅在本地处理</span><span>PNG / 1536 × 1536</span></div><p id="error" class="error" role="alert"></p></div>
+<div class="editor panel"><div class="editor-heading"><div><span class="section-kicker">MAKE IT YOURS</span><h2>调整细节</h2></div><span class="editor-number">02</span></div>
+<div class="control-section"><div class="field-label color-label">头像框颜色</div><div class="colors" role="group" aria-label="头像框颜色"><button class="color active" type="button" data-color="#f52b7b" style="--swatch:#f52b7b" aria-label="玫红色" aria-pressed="true"></button><button class="color" type="button" data-color="#ff795d" style="--swatch:#ff795d" aria-label="珊瑚橙" aria-pressed="false"></button><button class="color" type="button" data-color="#9a79d0" style="--swatch:#9a79d0" aria-label="紫色" aria-pressed="false"></button><button class="color" type="button" data-color="#6c9d8c" style="--swatch:#6c9d8c" aria-label="绿色" aria-pressed="false"></button><button class="color" type="button" data-color="#507bad" style="--swatch:#507bad" aria-label="蓝色" aria-pressed="false"></button><label class="custom-color" title="自定义颜色"><span>+</span><input id="custom-color" type="color" value="#f52b7b" aria-label="自定义颜色"></label></div></div>
+<button class="download" id="download" type="button" disabled>下载头像 <span>↓</span></button><p class="privacy">你的照片不会上传到服务器。</p></div>
+</div></section>
+<section class="closing"><div><span class="section-kicker">YOUR PROFILE, YOUR WAY</span><h2>每一种状态，<br>都值得被看见。</h2></div></section>
+</main>
+<footer><div class="footer-inner"><span>© 头像框制作所</span><a class="weibo" href="https://weibo.com/u/5638578896" target="_blank" rel="noopener noreferrer" aria-label="打开微博主页：石头断情绝爱版"><svg viewBox="0 0 24 24" aria-label="微博" role="img"><path fill="currentColor" d="M20.2 10.5c-.4-.1-.7-.2-.5-.7.5-1.1.5-2.1 0-2.8-.9-1.3-3.4-1.2-6.2 0 0 0-.9.4-.7-.3.5-1.4.4-2.5-.2-3.1-1.4-1.4-5 .1-8.1 3.3C2.2 9.3 1 11.8 1 14c0 4.1 5.2 6.6 10.3 6.6 6.7 0 11.2-3.9 11.2-7 0-1.8-1.5-2.8-2.3-3.1ZM11.4 19c-4.1.4-7.6-1.4-7.8-4-.3-2.6 2.8-5.1 6.9-5.5 4.1-.4 7.6 1.4 7.8 4 .2 2.6-2.9 5.1-6.9 5.5Zm1.5-8.1c-2-.5-4.4.5-5.3 2.3-.9 1.9-.1 3.9 2 4.6 2.2.7 4.8-.4 5.6-2.4.8-1.9-.3-3.9-2.3-4.5Zm-2 5.5c-.7.5-1.6.4-1.9-.2-.3-.6 0-1.4.7-1.8.7-.4 1.5-.4 1.9.2.3.5 0 1.3-.7 1.8Zm1.7-1.9c-.2.1-.5.1-.6-.1-.1-.2 0-.5.2-.6.2-.1.5-.1.6.1.1.2 0 .4-.2.6ZM19 2.2a.8.8 0 0 0-.2 1.6 3.9 3.9 0 0 1 3.3 4.5.8.8 0 0 0 1.6.3 5.5 5.5 0 0 0-4.7-6.4Zm-.4 2.6a.7.7 0 0 0-.2 1.4 1.5 1.5 0 0 1 1.3 1.7.7.7 0 0 0 1.4.2 3 3 0 0 0-2.5-3.3Z"/></svg>作者 @石头断情绝爱版</a></div></footer>
+</div></body></html>
